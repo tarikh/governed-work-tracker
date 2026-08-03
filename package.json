@@ -1,0 +1,29 @@
+{
+  "name": "governed-work-tracker",
+  "version": "0.1.0",
+  "description": "An open schema and team tracker for AI-assisted work across implementation, human approval, release, and verification.",
+  "type": "module",
+  "bin": {
+    "gwt-validate": "./bin/validate.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "schema",
+    "templates",
+    "examples",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "validate:json": "node bin/validate.mjs examples/storefront-launch.json",
+    "validate:csv": "node bin/validate.mjs examples/storefront-launch.csv",
+    "check": "npm test && npm run validate:json && npm run validate:csv"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

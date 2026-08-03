@@ -1,0 +1,313 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getsuperculture.com/schemas/governed-work-tracker/v0.1/work-item.schema.json",
+  "title": "Governed Work Item",
+  "description": "One unit of work tracked independently across execution, human approval, release, and verification.",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "type",
+    "outcome",
+    "owner",
+    "work_status",
+    "approval",
+    "release",
+    "acceptance_criteria",
+    "next_action",
+    "updated_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^W-[0-9]{3,}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "enum": ["change", "task", "deliverable", "decision", "risk", "question", "approval", "release"]
+    },
+    "outcome": {
+      "type": "string",
+      "minLength": 1
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewer": {
+      "type": "string"
+    },
+    "priority": {
+      "enum": ["P0", "P1", "P2", "P3"]
+    },
+    "risk_level": {
+      "enum": ["low", "medium", "high", "critical"]
+    },
+    "work_status": {
+      "enum": ["proposed", "ready", "in_progress", "in_review", "blocked", "complete", "superseded"]
+    },
+    "approval": {
+      "type": "object",
+      "required": ["required", "status"],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "status": {
+          "enum": ["not_required", "pending", "approved", "rejected"]
+        },
+        "authority": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "required": { "const": false }
+            },
+            "required": ["required"]
+          },
+          "then": {
+            "properties": {
+              "status": { "const": "not_required" }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "required": { "const": true }
+            },
+            "required": ["required"]
+          },
+          "then": {
+            "required": ["authority"],
+            "properties": {
+              "status": {
+                "enum": ["pending", "approved", "rejected"]
+              },
+              "authority": {
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": { "const": "approved" }
+            },
+            "required": ["status"]
+          },
+          "then": {
+            "required": ["evidence"],
+            "properties": {
+              "evidence": { "minItems": 1 }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "release": {
+      "type": "object",
+      "required": ["environment", "status"],
+      "properties": {
+        "environment": {
+          "enum": ["not_applicable", "local", "preview", "staging", "production", "external"]
+        },
+        "status": {
+          "enum": ["not_applicable", "not_ready", "ready", "released", "verified", "rolled_back"]
+        },
+        "authority": {
+          "type": "string"
+        },
+        "rollback_plan": {
+          "type": "string"
+        },
+        "verification_evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "environment": { "const": "not_applicable" }
+            },
+            "required": ["environment"]
+          },
+          "then": {
+            "properties": {
+              "status": { "const": "not_applicable" }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": ["released", "verified"]
+              }
+            },
+            "required": ["status"]
+          },
+          "then": {
+            "required": ["authority"],
+            "properties": {
+              "authority": { "minLength": 1 }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "environment": { "const": "production" },
+              "status": {
+                "enum": ["ready", "released", "verified"]
+              }
+            },
+            "required": ["environment", "status"]
+          },
+          "then": {
+            "required": ["authority", "rollback_plan"],
+            "properties": {
+              "authority": { "minLength": 1 },
+              "rollback_plan": { "minLength": 1 }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": { "const": "verified" }
+            },
+            "required": ["status"]
+          },
+          "then": {
+            "required": ["verification_evidence"],
+            "properties": {
+              "verification_evidence": { "minItems": 1 }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^W-[0-9]{3,}$"
+      },
+      "uniqueItems": true
+    },
+    "decision_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^D-[0-9]{3,}$"
+      },
+      "uniqueItems": true
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "next_action": {
+      "type": "string",
+      "minLength": 1
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "health": {
+      "type": "string",
+      "readOnly": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "work_status": { "const": "complete" }
+        },
+        "required": ["work_status"]
+      },
+      "then": {
+        "required": ["evidence"],
+        "properties": {
+          "evidence": { "minItems": 1 }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "approval": {
+            "properties": {
+              "required": { "const": true }
+            },
+            "required": ["required"]
+          },
+          "release": {
+            "properties": {
+              "status": {
+                "enum": ["ready", "released", "verified"]
+              }
+            },
+            "required": ["status"]
+          }
+        },
+        "required": ["approval", "release"]
+      },
+      "then": {
+        "properties": {
+          "approval": {
+            "properties": {
+              "status": { "const": "approved" }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

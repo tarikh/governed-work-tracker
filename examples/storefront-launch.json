@@ -1,0 +1,164 @@
+{
+  "schema_version": "0.1",
+  "name": "Storefront footer release",
+  "description": "A small fictional example showing work, approval, and release as separate states.",
+  "created_at": "2026-08-01",
+  "updated_at": "2026-08-03",
+  "items": [
+    {
+      "id": "W-001",
+      "title": "Confirm approved footer destinations",
+      "type": "decision",
+      "outcome": "Every footer label has one approved destination",
+      "owner": "Karen",
+      "reviewer": "Tarikh",
+      "priority": "P1",
+      "risk_level": "medium",
+      "work_status": "complete",
+      "approval": {
+        "required": true,
+        "status": "approved",
+        "authority": "Karen",
+        "evidence": ["Decision D-004 recorded in the project log"]
+      },
+      "release": {
+        "environment": "not_applicable",
+        "status": "not_applicable",
+        "verification_evidence": []
+      },
+      "dependencies": [],
+      "decision_refs": ["D-004"],
+      "acceptance_criteria": ["Each visible footer label maps to one canonical URL"],
+      "evidence": ["Approved destination list attached to D-004"],
+      "next_action": "Use the approved list in implementation",
+      "due_date": "2026-08-01",
+      "updated_at": "2026-08-01",
+      "notes": "The decision is complete; implementation remains separate."
+    },
+    {
+      "id": "W-002",
+      "title": "Implement footer link changes",
+      "type": "change",
+      "outcome": "The preview footer matches the approved destination list",
+      "owner": "Codex",
+      "reviewer": "Tarikh",
+      "priority": "P1",
+      "risk_level": "medium",
+      "work_status": "in_review",
+      "approval": {
+        "required": true,
+        "status": "pending",
+        "authority": "Tarikh",
+        "evidence": []
+      },
+      "release": {
+        "environment": "preview",
+        "status": "not_ready",
+        "authority": "Tarikh",
+        "rollback_plan": "Revert the implementation commit",
+        "verification_evidence": []
+      },
+      "dependencies": ["W-001"],
+      "decision_refs": ["D-004"],
+      "acceptance_criteria": ["Every label and destination matches D-004", "Desktop and mobile footer layouts remain intact"],
+      "evidence": [],
+      "next_action": "Complete technical and visual review",
+      "due_date": "2026-08-03",
+      "updated_at": "2026-08-03",
+      "notes": "Implemented does not mean approved."
+    },
+    {
+      "id": "W-003",
+      "title": "Approve footer changes for release",
+      "type": "approval",
+      "outcome": "An authorized reviewer decides whether the change may proceed to production",
+      "owner": "Tarikh",
+      "reviewer": "Karen",
+      "priority": "P1",
+      "risk_level": "medium",
+      "work_status": "ready",
+      "approval": {
+        "required": true,
+        "status": "pending",
+        "authority": "Tarikh",
+        "evidence": []
+      },
+      "release": {
+        "environment": "not_applicable",
+        "status": "not_applicable",
+        "verification_evidence": []
+      },
+      "dependencies": ["W-002"],
+      "decision_refs": ["D-004"],
+      "acceptance_criteria": ["Technical review passes", "Visual review passes", "Release scope is explicit"],
+      "evidence": [],
+      "next_action": "Review W-002 and record the decision",
+      "due_date": "2026-08-03",
+      "updated_at": "2026-08-03",
+      "notes": "Approval is an event with named authority."
+    },
+    {
+      "id": "W-004",
+      "title": "Release approved footer changes",
+      "type": "release",
+      "outcome": "Only the approved footer change reaches production",
+      "owner": "Tarikh",
+      "reviewer": "Karen",
+      "priority": "P1",
+      "risk_level": "high",
+      "work_status": "blocked",
+      "approval": {
+        "required": true,
+        "status": "pending",
+        "authority": "Tarikh",
+        "evidence": []
+      },
+      "release": {
+        "environment": "production",
+        "status": "not_ready",
+        "authority": "Tarikh",
+        "rollback_plan": "Restore the previously verified release",
+        "verification_evidence": []
+      },
+      "dependencies": ["W-003"],
+      "decision_refs": ["D-004"],
+      "acceptance_criteria": ["Local state is current", "Only approved files are in scope", "Backup and rollback are available"],
+      "evidence": [],
+      "next_action": "Wait for W-003 approval",
+      "due_date": "2026-08-04",
+      "updated_at": "2026-08-03",
+      "notes": "Blocked is an accurate state, not a failure."
+    },
+    {
+      "id": "W-005",
+      "title": "Verify the live footer",
+      "type": "task",
+      "outcome": "The live footer works as approved on desktop and mobile",
+      "owner": "Tarikh",
+      "reviewer": "Karen",
+      "priority": "P1",
+      "risk_level": "high",
+      "work_status": "proposed",
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "evidence": []
+      },
+      "release": {
+        "environment": "production",
+        "status": "not_ready",
+        "authority": "Tarikh",
+        "rollback_plan": "Restore the previously verified release",
+        "verification_evidence": []
+      },
+      "dependencies": ["W-004"],
+      "decision_refs": ["D-004"],
+      "acceptance_criteria": ["All footer links resolve correctly", "Desktop and mobile layouts match the approved preview"],
+      "evidence": [],
+      "next_action": "Run the smoke test after W-004 is released",
+      "due_date": "2026-08-04",
+      "updated_at": "2026-08-03",
+      "notes": "Released is not verified until the evidence exists."
+    }
+  ]
+}
