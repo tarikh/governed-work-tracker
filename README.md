@@ -6,6 +6,14 @@ An open schema and team tracker for AI-assisted work across implementation, huma
 
 Most project trackers collapse all of those conditions into one `Status` column. This project keeps them separate so a team can move quickly without losing authority, release discipline, or proof of completion.
 
+## Why this exists
+
+This tracker schema was developed from Superculture's work with OUI THE PEOPLE, where a beauty founder directed 110 small, reviewable production changes through Codex while Superculture maintained strategy, technical review, and release authority. The goal for this repo is to be a framework anyone can use with a team to help turn a coding agent into a dev team with rails. The tracker covers implementation, review, approval, release, and verification. More here:
+
+[Read the case study](https://getsuperculture.com/work/oui-the-people/)
+
+
+
 ## Start with the team tracker
 
 Download [`templates/governed-work-tracker.xlsx`](templates/governed-work-tracker.xlsx) and upload it to Google Drive. Open it with Google Sheets, then choose **File → Save as Google Sheets** to create a native, shareable tracker.
@@ -87,15 +95,6 @@ Version 0.1 deliberately covers only the delivery boundary:
 - post-release verification.
 
 It does not prescribe how a team should frame an engagement, run discovery, register sources, form findings, make recommendations, or manage a complete consulting project.
-
-## Why this exists
-
-This tracker schema was developed from Superculture's work with OUI THE PEOPLE, where a beauty founder directed 110 small, reviewable production changes through Codex while Superculture maintained strategy, technical review, and release authority.
-
-[Read the free 22-page case study](https://store.getsuperculture.com/l/otp-case-study)
-
-The tracker covers implementation, review, approval, release, and verification. For the complete consulting workflow—including project framing, discovery, evidence, findings, decisions, recommendations, implementation, prompts, and quality review—see the [Superculture Codex Consulting Engagement System](https://store.getsuperculture.com/l/codex-consulting-engagement-system).
-
 ## License
 
 MIT. See [LICENSE](LICENSE).
