@@ -14,7 +14,7 @@ This tracker schema was developed from Superculture's work with [OUI THE PEOPLE]
 
 
 
-## Start with the team tracker
+## Start here: team tracker
 
 Download [`templates/governed-work-tracker.xlsx`](templates/governed-work-tracker.xlsx) and upload it to Google Drive. Open it with Google Sheets, then choose **File → Save as Google Sheets** to create a native, shareable tracker.
 
