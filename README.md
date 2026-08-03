@@ -8,7 +8,7 @@ Most project trackers collapse all of those conditions into one `Status` column.
 
 ## Why this exists
 
-This tracker schema was developed from Superculture's work with OUI THE PEOPLE, where a beauty founder directed 110 small, reviewable production changes through Codex while Superculture maintained strategy, technical review, and release authority. The goal for this repo is to be a framework anyone can use with a team to help turn a coding agent into a dev team with rails. The tracker covers implementation, review, approval, release, and verification. More here:
+This tracker schema was developed from Superculture's work with [OUI THE PEOPLE](https://ouithepeople.com/), where a beauty founder directed 110 small, reviewable production changes through Codex while Superculture maintained strategy, technical review, and release authority. The goal for this repo is to be a framework anyone can use with a team to help turn a coding agent into a dev team with rails. The tracker covers implementation, review, approval, release, and verification. More here:
 
 [Read the case study](https://getsuperculture.com/work/oui-the-people/)
 
